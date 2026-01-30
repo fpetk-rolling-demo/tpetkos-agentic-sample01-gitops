@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: tpetkos-agentic-sample-gitops
+  description: GitOps manifest for Llama Stack Agentic - tpetkos-agentic-sample   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:
+    # ArgoCD apps from this template used rhtap-gitops as the grouping
+    argocd/app-selector: rhtap/gitops=tpetkos-agentic-sample
+    janus-idp.io/tekton: tpetkos-agentic-sample 
+    backstage.io/kubernetes-id: tpetkos-agentic-sample 
+    backstage.io/techdocs-ref: dir:. 
+spec:
+  type: gitops
+  owner: user:default/theofanispetkos 
+  lifecycle: experimental
+  dependsOn:
+    - component:tpetkos-agentic-sample  
+

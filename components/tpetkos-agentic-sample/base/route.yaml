@@ -1,0 +1,23 @@
+# Route for Streamlit UI Application (OpenShift)
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  labels:
+    app.kubernetes.io/instance: tpetkos-agentic-sample
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: tpetkos-agentic-sample
+  name: tpetkos-agentic-sample
+spec:
+  port:
+    targetPort: 8501
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: tpetkos-agentic-sample
+    weight: 100
+  wildcardPolicy: None
+

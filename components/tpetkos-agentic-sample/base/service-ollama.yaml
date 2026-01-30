@@ -1,0 +1,22 @@
+# Ollama Server Service
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  labels:
+    app.kubernetes.io/instance: tpetkos-agentic-sample-ollama
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: tpetkos-agentic-sample-ollama
+    app.kubernetes.io/part-of: tpetkos-agentic-sample
+    app.kubernetes.io/component: ollama
+  name: tpetkos-agentic-sample-ollama
+spec:
+  ports:
+    - name: http
+      port: 11434
+      protocol: TCP
+      targetPort: 11434
+  selector:
+    app.kubernetes.io/instance: tpetkos-agentic-sample-ollama
+  type: ClusterIP

@@ -1,0 +1,20 @@
+# Persistent storage for Ollama models
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  labels:
+    app.kubernetes.io/instance: tpetkos-agentic-sample-ollama
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: tpetkos-agentic-sample-ollama-data
+    app.kubernetes.io/part-of: tpetkos-agentic-sample
+    app.kubernetes.io/component: ollama
+  name: tpetkos-agentic-sample-ollama-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      # Ollama models can be large (llama-guard3:8b ~5GB)
+      storage: 20Gi
